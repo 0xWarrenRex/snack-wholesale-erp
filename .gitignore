@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs & release packages
+dist/
+target/
+*.xcerp
+*.zip
+*.tar.gz
+
+# Runtime data & databases
+/data/
+/server/data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+INIT_CREDENTIALS.txt
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.cursor/
+.claude/
+.gemini/

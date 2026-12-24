@@ -1,0 +1,459 @@
+/* ==========================================================================
+   星辰食批云 ERP · 主题库样式表
+   - kingdee-classic: 原版金蝶精斗云 / AI 星辰风格（零覆盖，保持原样）
+   - emil-craft-light: 参照 emilkowalski/skills (emil-design-eng) 重构的极简工艺白
+   - emil-linear-dark: 参照 emilkowalski/skills (emil-design-eng) 重构的 Linear 深邃暗夜
+   ========================================================================== */
+
+@keyframes emil-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes emil-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes emil-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared Emil Design Engineering Craft Rules (Light & Dark)
+   Principles from emilkowalski/skills:
+   1. Custom strong ease-out curves, never ease-in, all UI motion < 260ms
+   2. Tactile press feedback: active:scale(0.97) on interactive controls
+   3. Origin-aware entrances (scale(0.96) -> 1, never scale(0))
+   4. Multi-layered hairline shadows instead of harsh flat borders
+   5. Tabular numbers (tabular-nums), tight heading tracking, balanced wrap
+   6. Respect prefers-reduced-motion
+   -------------------------------------------------------------------------- */
+:root[data-theme='emil-craft-light'],
+:root[data-theme='emil-linear-dark'] {
+  --emil-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --emil-ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --emil-dur-fast: 150ms;
+  --emil-dur-base: 200ms;
+  --emil-dur-modal: 220ms;
+}
+
+:root[data-theme='emil-craft-light'] body,
+:root[data-theme='emil-linear-dark'] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='emil-craft-light'] h1,
+:root[data-theme='emil-craft-light'] h2,
+:root[data-theme='emil-craft-light'] h3,
+:root[data-theme='emil-linear-dark'] h1,
+:root[data-theme='emil-linear-dark'] h2,
+:root[data-theme='emil-linear-dark'] h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Tactile button press feedback (scale 0.97) + fast ease-out */
+:root[data-theme='emil-craft-light'] button:not(:disabled),
+:root[data-theme='emil-linear-dark'] button:not(:disabled) {
+  transition:
+    transform var(--emil-dur-fast) var(--emil-ease-out),
+    background-color var(--emil-dur-fast) var(--emil-ease-out),
+    color var(--emil-dur-fast) var(--emil-ease-out),
+    border-color var(--emil-dur-fast) var(--emil-ease-out),
+    box-shadow var(--emil-dur-fast) var(--emil-ease-out),
+    opacity var(--emil-dur-fast) var(--emil-ease-out);
+}
+
+:root[data-theme='emil-craft-light'] button:not(:disabled):active,
+:root[data-theme='emil-linear-dark'] button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* Popover & Modal open/close animations are handled universally by src/motion/animations.css */
+
+/* ==========================================================================
+   THEME 2: emil-craft-light (Emil Craft · 极简工艺白)
+   ========================================================================== */
+:root[data-theme='emil-craft-light'] body,
+:root[data-theme='emil-craft-light'] .erp-shell {
+  background-color: #fafafa !important;
+  color: #09090b;
+}
+
+/* Light Translucent Craft Sidebar */
+:root[data-theme='emil-craft-light'] .erp-sidebar {
+  background-color: #f7f7f8 !important;
+  color: #52525b !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-brand {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-logo {
+  background: linear-gradient(180deg, #27272a 0%, #09090b 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.14) !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-title {
+  color: #09090b !important;
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-subtitle {
+  color: #71717a !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-group-title {
+  color: #a1a1aa !important;
+  letter-spacing: 0.06em;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-item {
+  color: #52525b !important;
+  border-radius: 8px;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-item:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #09090b !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-item[data-active='true'] {
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  font-weight: 600;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-item[data-active='true'] svg {
+  color: #18181b;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-badge {
+  background-color: rgba(24, 24, 27, 0.06) !important;
+  color: #52525b !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-nav-item[data-active='true'] .erp-nav-badge {
+  background-color: #18181b !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-company-box {
+  background-color: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-company-name {
+  color: #09090b !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-company-btn {
+  background-color: #f4f4f5 !important;
+  color: #18181b !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme='emil-craft-light'] .erp-sidebar-company-btn:hover {
+  background-color: #e4e4e7 !important;
+}
+
+/* Frosted Craft Header */
+:root[data-theme='emil-craft-light'] .erp-header {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Multi-layered shadow cards instead of flat borders */
+:root[data-theme='emil-craft-light'] .kingdee-card {
+  background-color: #ffffff !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.025) !important;
+  transition:
+    box-shadow var(--emil-dur-base) var(--emil-ease-out),
+    transform var(--emil-dur-base) var(--emil-ease-out);
+}
+
+:root[data-theme='emil-craft-light'] .kingdee-table th {
+  background-color: #fafafa !important;
+  color: #71717a !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  font-weight: 500;
+}
+
+:root[data-theme='emil-craft-light'] .kingdee-table td {
+  color: #27272a !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.045) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='emil-craft-light'] .kingdee-table tbody tr {
+  transition: background-color var(--emil-dur-fast) var(--emil-ease-out);
+}
+
+:root[data-theme='emil-craft-light'] .kingdee-table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.024) !important;
+}
+
+/* Crisp obsidian primary buttons (exclude sidebar nav items) */
+:root[data-theme='emil-craft-light'] .bg-\[\#165DFF\]:not(.erp-nav-item) {
+  background-color: #18181b !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme='emil-craft-light'] .bg-\[\#165DFF\]:not(.erp-nav-item):hover {
+  background-color: #27272a !important;
+}
+
+:root[data-theme='emil-craft-light'] .erp-ai-btn {
+  background: linear-gradient(180deg, #27272a 0%, #09090b 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.16) !important;
+}
+
+:root[data-theme='emil-craft-light'] input,
+:root[data-theme='emil-craft-light'] select,
+:root[data-theme='emil-craft-light'] textarea {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  transition:
+    border-color var(--emil-dur-fast) var(--emil-ease-out),
+    box-shadow var(--emil-dur-fast) var(--emil-ease-out);
+}
+
+:root[data-theme='emil-craft-light'] input:focus,
+:root[data-theme='emil-craft-light'] select:focus,
+:root[data-theme='emil-craft-light'] textarea:focus {
+  border-color: #18181b !important;
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.1) !important;
+  outline: none !important;
+}
+
+/* ==========================================================================
+   THEME 3: emil-linear-dark (Linear Craft · 深邃暗夜)
+   ========================================================================== */
+:root[data-theme='emil-linear-dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='emil-linear-dark'] body,
+:root[data-theme='emil-linear-dark'] .erp-shell {
+  background-color: #0a0b0e !important;
+  color: #f4f5f8 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-sidebar {
+  background-color: #101116 !important;
+  color: #8b90a0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme='emil-linear-dark'] .erp-sidebar-brand {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-sidebar-logo {
+  background: linear-gradient(135deg, #5e6ad2 0%, #818cf8 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 8px rgba(94, 106, 210, 0.35) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-nav-item {
+  color: #9ca3b5 !important;
+  border-radius: 8px;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #f4f5f8 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-nav-item[data-active='true'] {
+  background-color: rgba(94, 106, 210, 0.18) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(129, 140, 248, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-sidebar-company-box {
+  background-color: rgba(255, 255, 255, 0.035) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme='emil-linear-dark'] .erp-header {
+  background-color: rgba(16, 17, 22, 0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .kingdee-card {
+  background-color: #14161d !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .bg-white {
+  background-color: #14161d !important;
+}
+
+:root[data-theme='emil-linear-dark'] .bg-slate-50,
+:root[data-theme='emil-linear-dark'] .bg-slate-50\/70,
+:root[data-theme='emil-linear-dark'] .bg-slate-50\/80,
+:root[data-theme='emil-linear-dark'] .bg-slate-50\/90,
+:root[data-theme='emil-linear-dark'] .bg-slate-100,
+:root[data-theme='emil-linear-dark'] .bg-\[\#F4F6FA\] {
+  background-color: #1b1e28 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .text-slate-900,
+:root[data-theme='emil-linear-dark'] .text-slate-800 {
+  color: #f4f5f8 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .text-slate-700,
+:root[data-theme='emil-linear-dark'] .text-slate-600 {
+  color: #c8cdd9 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .text-slate-500,
+:root[data-theme='emil-linear-dark'] .text-slate-400 {
+  color: #8b90a0 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .border-slate-100,
+:root[data-theme='emil-linear-dark'] .border-slate-200,
+:root[data-theme='emil-linear-dark'] .border-slate-200\/80,
+:root[data-theme='emil-linear-dark'] .border-slate-200\/90,
+:root[data-theme='emil-linear-dark'] .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+:root[data-theme='emil-linear-dark'] .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .kingdee-table th {
+  background-color: #181b24 !important;
+  color: #8b90a0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .kingdee-table td {
+  color: #e2e5ee !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='emil-linear-dark'] .kingdee-table tbody tr:hover {
+  background-color: rgba(94, 106, 210, 0.08) !important;
+}
+
+:root[data-theme='emil-linear-dark'] .bg-\[\#165DFF\]:not(.erp-nav-item) {
+  background-color: #5e6ad2 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(94, 106, 210, 0.35);
+}
+
+:root[data-theme='emil-linear-dark'] .bg-\[\#165DFF\]:not(.erp-nav-item):hover {
+  background-color: #6f7bf0 !important;
+}
+
+:root[data-theme='emil-linear-dark'] .erp-ai-btn {
+  background: linear-gradient(135deg, #5e6ad2 0%, #7c3aed 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 10px rgba(94, 106, 210, 0.35) !important;
+}
+
+:root[data-theme='emil-linear-dark'] input,
+:root[data-theme='emil-linear-dark'] select,
+:root[data-theme='emil-linear-dark'] textarea {
+  background-color: #0f1117 !important;
+  color: #f4f5f8 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+:root[data-theme='emil-linear-dark'] input:focus,
+:root[data-theme='emil-linear-dark'] select:focus,
+:root[data-theme='emil-linear-dark'] textarea:focus {
+  border-color: #5e6ad2 !important;
+  box-shadow: 0 0 0 3px rgba(94, 106, 210, 0.25) !important;
+  outline: none !important;
+}
+
+:root[data-theme='emil-linear-dark'] .hover\:bg-slate-100:hover,
+:root[data-theme='emil-linear-dark'] .hover\:bg-slate-50:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+:root[data-theme='emil-linear-dark'] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+:root[data-theme='emil-linear-dark'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Respect Reduced Motion (Emil Kowalski accessibility rule) */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='emil-craft-light'] *,
+  :root[data-theme='emil-linear-dark'] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Universal Motion & Micro-Interaction Engine (Lucian UX/UI Craft)
+   Applies seamlessly across ALL themes (Classic, Emil Light, Linear Dark,
+   Apple Liquid Glass, and any hot-deployed theme packs).
+   ========================================================================== */
+
+:root {
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Keyframes: Open & Close ---------- */
+@keyframes erp-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes erp-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes erp-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes erp-modal-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.965);
+  }
+}
+
+@keyframes erp-drawer-right-in {
+  from {
+    opacity: 0.6;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes erp-drawer-right-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes erp-drawer-left-in {
+  from {
+    opacity: 0.6;
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes erp-drawer-left-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.4;
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes erp-popover-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes erp-popover-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+}
+
+@keyframes erp-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes erp-card-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes erp-banner-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Modal / Drawer / Popover Presence States ---------- */
+.erp-backdrop[data-state='open'] {
+  animation: erp-backdrop-in 200ms var(--motion-ease-out) forwards;
+}
+
+.erp-backdrop[data-state='closed'] {
+  animation: erp-backdrop-out 180ms var(--motion-ease-in) forwards;
+  pointer-events: none;
+}
+
+.erp-modal-panel[data-state='open'] {
+  animation: erp-modal-in 240ms var(--motion-ease-spring) forwards;
+  will-change: transform, opacity;
+}
+
+.erp-modal-panel[data-state='closed'] {
+  animation: erp-modal-out 180ms var(--motion-ease-in) forwards;
+  pointer-events: none;
+}
+
+.erp-drawer-panel[data-side='right'][data-state='open'] {
+  animation: erp-drawer-right-in 260ms var(--motion-ease-spring) forwards;
+  will-change: transform;
+}
+
+.erp-drawer-panel[data-side='right'][data-state='closed'] {
+  animation: erp-drawer-right-out 200ms var(--motion-ease-in) forwards;
+  pointer-events: none;
+}
+
+.erp-drawer-panel[data-side='left'][data-state='open'] {
+  animation: erp-drawer-left-in 260ms var(--motion-ease-spring) forwards;
+  will-change: transform;
+}
+
+.erp-drawer-panel[data-side='left'][data-state='closed'] {
+  animation: erp-drawer-left-out 200ms var(--motion-ease-in) forwards;
+  pointer-events: none;
+}
+
+.erp-popover-panel[data-state='open'] {
+  transform-origin: top right;
+  animation: erp-popover-in 190ms var(--motion-ease-spring) forwards;
+  will-change: transform, opacity;
+}
+
+.erp-popover-panel[data-state='closed'] {
+  transform-origin: top right;
+  animation: erp-popover-out 140ms var(--motion-ease-in) forwards;
+  pointer-events: none;
+}
+
+/* ---------- Page & Workspace Transitions ---------- */
+/* NOTE: Use 'backwards' (never 'both'/'forwards') so transform clears to 'none'
+   after 240ms and NEVER traps descendant position:fixed modals! */
+.erp-page-stage {
+  animation: erp-page-enter 240ms var(--motion-ease-out) backwards;
+}
+
+/* Gentle staggered entrance for KPI grids & card collections */
+.erp-page-stage .grid > .kingdee-card {
+  animation: erp-card-rise 280ms var(--motion-ease-out) backwards;
+}
+.erp-page-stage .grid > .kingdee-card:nth-child(2) {
+  animation-delay: 35ms;
+}
+.erp-page-stage .grid > .kingdee-card:nth-child(3) {
+  animation-delay: 70ms;
+}
+.erp-page-stage .grid > .kingdee-card:nth-child(4) {
+  animation-delay: 105ms;
+}
+.erp-page-stage .grid > .kingdee-card:nth-child(n + 5) {
+  animation-delay: 130ms;
+}
+
+.erp-banner-motion {
+  animation: erp-banner-in 220ms var(--motion-ease-out) both;
+}
+
+/* ---------- Universal Micro-Interactions (ALL Themes) ---------- */
+button:not(:disabled) {
+  transition:
+    transform 150ms var(--motion-ease-out),
+    background-color 160ms var(--motion-ease-out),
+    color 160ms var(--motion-ease-out),
+    border-color 160ms var(--motion-ease-out),
+    box-shadow 180ms var(--motion-ease-out),
+    opacity 150ms var(--motion-ease-out);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+.kingdee-card {
+  transition:
+    box-shadow 220ms var(--motion-ease-out),
+    border-color 220ms var(--motion-ease-out),
+    transform 220ms var(--motion-ease-out);
+}
+
+.kingdee-table tbody tr {
+  transition: background-color 140ms var(--motion-ease-out);
+}
+
+input,
+select,
+textarea {
+  transition:
+    border-color 160ms var(--motion-ease-out),
+    box-shadow 180ms var(--motion-ease-out),
+    background-color 160ms var(--motion-ease-out);
+}
+
+/* Fallback entrance for any inline page modals */
+.fixed.inset-0.z-50:not(.erp-backdrop) {
+  animation: erp-backdrop-in 180ms var(--motion-ease-out) both;
+}
+
+.fixed.inset-0.z-50:not(.erp-backdrop) > div:not(.fixed) {
+  animation: erp-modal-in 230ms var(--motion-ease-spring) both;
+}
+
+/* Accessibility: respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

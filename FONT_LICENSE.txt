@@ -1,0 +1,22 @@
+星辰食批云 ERP · 开源免费商用字体授权声明 (SIL Open Font License 1.1)
+====================================================================
+
+本软件前端界面已全面移除微软雅黑、苹方等受操作系统绑定或商业授权限制的字体，
+全部离线内嵌使用以下 100% 开源免费商用字体（均遵循 SIL Open Font License 1.1）：
+
+1. Inter (英文 / 数字 / 财务等宽数字 tabular-nums)
+   - Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+   - 允许免费用于商业软件、内网离线部署、打包分发与二次修改，无版权风险。
+
+2. Noto Sans SC / 思源黑体简体中文 (中文字体)
+   - Copyright 2014-2024 Google LLC & Adobe (https://github.com/notofonts/noto-cjk)
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+   - 允许免费用于商业软件、内网离线部署、打包分发与印刷导出，无版权风险。
+
+SIL OPEN FONT LICENSE Version 1.1 Summary:
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+the Font Software, to use, study, copy, merge, embed, modify, redistribute, and
+sell modified and unmodified copies of the Font Software, subject to the OFL 1.1
+conditions (no standalone sale of the font files themselves, retain copyright
+notice and license). Full text: https://scripts.sil.org/OFL

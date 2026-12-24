@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f4f6fa;
+    color: #1e293b;
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.kingdee-card {
+  @apply bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)];
+}
+
+.kingdee-table th {
+  @apply bg-slate-50/90 text-slate-500 font-medium text-xs uppercase tracking-wider px-4 py-2.5 text-left border-b border-slate-200 whitespace-nowrap;
+}
+
+.kingdee-table td {
+  @apply px-4 py-2.5 text-sm text-slate-700 border-b border-slate-100 whitespace-nowrap;
+}
+
+.kingdee-table tbody tr:hover {
+  @apply bg-blue-50/40;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

@@ -5,7 +5,8 @@
 ![Version](https://img.shields.io/badge/version-v2.4.1-165DFF?style=flat-square)
 ![Stack](https://img.shields.io/badge/React%2018%20%2B%20TypeScript-Express%20%2B%20SQLite%2FSharded%20JSON-0EA5E9?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20OpenWrt-10B981?style=flat-square)
-![License](https://img.shields.io/badge/Fonts-SIL%20OFL%201.1%20商用免费-6366F1?style=flat-square)
+![License](https://img.shields.io/badge/License-允许使用%20%7C%20禁止倒卖与二次开发-EF4444?style=flat-square)
+![Fonts](https://img.shields.io/badge/Fonts-SIL%20OFL%201.1%20商用免费-6366F1?style=flat-square)
 
 ---
 
@@ -124,3 +125,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sanitize-check.ps1
 ```
 
 详细操作说明请参阅 [操作手册.md](操作手册.md)，字体许可说明请参阅 [FONT_LICENSE.txt](FONT_LICENSE.txt)。
+
+---
+
+## 授权协议 (License)
+
+本项目采用专有使用授权协议（详见 [LICENSE](LICENSE)）：
+
+- **允许使用**：允许个人或企业用于自身内部正常业务部署与使用。
+- **禁止倒卖**：严禁任何形式的倒卖、转售、出租、有偿分发或未经许可的商业 SaaS 转供。
+- **禁止二次开发**：未经版权方书面授权，严禁对本软件源代码、编译产物或补丁包进行二次开发、修改、反编译或制作衍生版本。
+
+Copyright © 2026 0xWarrenRex. All Rights Reserved.
